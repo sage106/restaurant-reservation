@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DineReserve — Presentation Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 11pt;
+    line-height: 1.65;
+    color: #1a1a2e;
+    background: #fff;
+    padding: 40px 55px;
+  }
+
+  h1 {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #0f0f23;
+    margin-bottom: 4px;
+    border-bottom: 3px solid #c9a227;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #f0e6c8, #fdf6e3);
+    border-left: 4px solid #c9a227;
+    border-radius: 0 6px 6px 0;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #2d2d5e;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+
+  p { margin-bottom: 8px; }
+
+  .subtitle {
+    font-size: 11pt;
+    color: #666;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+
+  .pitch {
+    background: #fdf6e3;
+    border-left: 4px solid #c9a227;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-style: italic;
+    border-radius: 0 8px 8px 0;
+    font-size: 10.5pt;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #1a1a2e;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) { background: #f9f9fb; }
+  tr:hover { background: #f0eff5; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f0eff5;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 9pt;
+    color: #5b2d8e;
+  }
+
+  pre {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    line-height: 1.55;
+    margin: 10px 0 16px 0;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ul, ol {
+    margin: 6px 0 12px 24px;
+  }
+
+  li { margin-bottom: 4px; }
+
+  .highlight-box {
+    background: #eef6ff;
+    border: 1px solid #bdd7f5;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .highlight-box.warning {
+    background: #fff8e6;
+    border-color: #f0d060;
+  }
+
+  .highlight-box.tip {
+    background: #eefbef;
+    border-color: #a0d8a0;
+  }
+
+  .highlight-box strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .qa-item {
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+  }
+
+  .qa-item .q {
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .qa-item .a {
+    color: #444;
+    margin-left: 8px;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 2px dashed #ddd;
+    margin: 24px 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #c9a227;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    vertical-align: middle;
+  }
+
+  .page-break { page-break-before: always; }
+
+  @media print {
+    body { padding: 20px 40px; }
+    h2 { break-after: avoid; }
+    table, pre, .highlight-box, .qa-item { break-inside: avoid; }
+    .page-break { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🍽️ DineReserve — Presentation Guide</h1>
+<p class="subtitle">Multi-Restaurant Reservation System &nbsp;|&nbsp; Version 2.0.0 (MySQL) &nbsp;|&nbsp; April 2026</p>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>1. Project Overview (Elevator Pitch)</h2>
+
+<div class="pitch">
+"DineReserve is a full-stack multi-restaurant reservation marketplace where customers can browse restaurants by location, explore menus with photos, and book tables in real-time. Restaurant owners get a dedicated admin dashboard to manage their profile, menu, photos, tables, and reservations — all powered by a Node.js backend with MySQL."
+</div>
+
+<h3>Key Highlights</h3>
+<ul>
+  <li><strong>Multi-tenant architecture</strong> — supports multiple independent restaurants</li>
+  <li><strong>Two user roles</strong> — Customer and Restaurant Admin</li>
+  <li><strong>Location-based filtering</strong> — state &amp; city level (Indian market)</li>
+  <li><strong>Real-time table availability</strong> — prevents double booking</li>
+  <li><strong>Image upload support</strong> — cover photos, gallery, and menu item images</li>
+</ul>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>2. Technology Stack</h2>
+
+<table>
+  <tr><th>Layer</th><th>Technology</th><th>Why This Choice</th></tr>
+  <tr><td><strong>Backend</strong></td><td>Node.js + Express.js</td><td>Non-blocking I/O, large ecosystem, JavaScript everywhere</td></tr>
+  <tr><td><strong>Database</strong></td><td>MySQL 8.0 (via <code>mysql2</code>)</td><td>ACID compliance, relational integrity, industry standard</td></tr>
+  <tr><td><strong>Auth</strong></td><td><code>express-session</code> + <code>bcryptjs</code></td><td>Server-side sessions, bcrypt for secure password hashing</td></tr>
+  <tr><td><strong>File Upload</strong></td><td><code>multer</code></td><td>Handles <code>multipart/form-data</code> for image uploads</td></tr>
+  <tr><td><strong>Config</strong></td><td><code>dotenv</code></td><td>Separates credentials from code via <code>.env</code> files</td></tr>
+  <tr><td><strong>Frontend</strong></td><td>Vanilla HTML / CSS / JS</td><td>No framework overhead, direct DOM manipulation</td></tr>
+</table>
+
+<h3>Dependencies (6 total — lean project)</h3>
+<pre>express         → Web framework
+express-session → Session management
+bcryptjs        → Password hashing (salted, 10 rounds)
+mysql2          → MySQL driver with Promise/async support
+multer          → File upload handling
+dotenv          → Environment variable management</pre>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>3. Architecture</h2>
+
+<pre>
+┌──────────────────────────────────────────────────────┐
+│                 CLIENT (Browser)                     │
+│  index.html │ restaurants.html │ restaurant.html     │
+│  admin.html │ my-reservations.html │ register.html   │
+│                 app.js + styles.css                  │
+└────────────────────┬─────────────────────────────────┘
+                     │  HTTP (REST API — JSON)
+┌────────────────────▼─────────────────────────────────┐
+│              SERVER (server.js — Express)             │
+│  ┌──────────┐  ┌──────────────┐  ┌────────────────┐ │
+│  │ Auth     │  │ Restaurant   │  │ Admin          │ │
+│  │ Routes   │  │ Routes       │  │ Routes         │ │
+│  └──────────┘  └──────────────┘  └────────────────┘ │
+│  Middleware: session, json, multer, static           │
+└────────────────────┬─────────────────────────────────┘
+                     │  mysql2/promise (Connection Pool, max 10)
+┌────────────────────▼─────────────────────────────────┐
+│              DATABASE (db.js — MySQL 8.0)            │
+│  6 Tables │ Foreign Keys │ CASCADE │ Seed Data       │
+│  Database: restaurant_reservation                    │
+└──────────────────────────────────────────────────────┘
+</pre>
+
+<h3>Key Architecture Points</h3>
+<ul>
+  <li><strong>Monolithic</strong> — single server.js handles all routes (suitable for project scale)</li>
+  <li><strong>MVC-like</strong> — model (db.js), controller (routes), view (HTML files)</li>
+  <li><strong>RESTful API</strong> — all data exchange via JSON APIs</li>
+  <li><strong>Connection Pool</strong> — reuses connections (max 10) instead of open/close per request</li>
+</ul>
+
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h2>4. Database Schema (6 Tables)</h2>
+
+<h3>ER Relationship Diagram</h3>
+<pre>
+users (1) ──────── (N) restaurants
+  │                      │
+  │                      ├──── (N) restaurant_images
+  │                      ├──── (N) menu_items
+  │                      ├──── (N) tables
+  │                      │           │
+  │                      └──── (N) reservations
+  │                                  │
+  └──────────────────────────────────┘
+       (1 user has N reservations)
+</pre>
+
+<h3>Table Details</h3>
+<table>
+  <tr><th>Table</th><th>Key Columns</th><th>Purpose</th></tr>
+  <tr><td><strong>users</strong></td><td>id, name, email, password (hashed), role</td><td>Both customers &amp; admins</td></tr>
+  <tr><td><strong>restaurants</strong></td><td>id, owner_id (FK→users), name, cuisine, city, state, rating</td><td>Restaurant profiles</td></tr>
+  <tr><td><strong>restaurant_images</strong></td><td>id, restaurant_id (FK), image_path, caption</td><td>Photo gallery</td></tr>
+  <tr><td><strong>menu_items</strong></td><td>id, restaurant_id (FK), name, price (DECIMAL), category</td><td>Menu with categories</td></tr>
+  <tr><td><strong>tables</strong></td><td>id, restaurant_id (FK), name, capacity</td><td>Table inventory</td></tr>
+  <tr><td><strong>reservations</strong></td><td>id, user_id (FK), restaurant_id (FK), table_id (FK), date, time_slot, status</td><td>Bookings</td></tr>
+</table>
+
+<h3>Important MySQL Details</h3>
+<ul>
+  <li><code>INT AUTO_INCREMENT PRIMARY KEY</code> — auto-generating IDs</li>
+  <li><code>DECIMAL(10,2)</code> — exact precision for prices (no floating point errors)</li>
+  <li><code>FLOAT</code> — for ratings (acceptable approximate precision)</li>
+  <li><code>ON DELETE CASCADE</code> — deleting a restaurant auto-deletes its images, menu, tables</li>
+  <li><code>FOREIGN KEY</code> constraints — enforce referential integrity</li>
+  <li><code>`tables`</code> is backtick-escaped because it's a <strong>MySQL reserved word</strong></li>
+</ul>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>5. API Endpoints (20+ Routes)</h2>
+
+<h3>Authentication (4 routes)</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td>POST</td><td><code>/api/register</code></td><td>Create account (customer or admin)</td></tr>
+  <tr><td>POST</td><td><code>/api/login</code></td><td>Login with email + password</td></tr>
+  <tr><td>POST</td><td><code>/api/logout</code></td><td>Destroy session</td></tr>
+  <tr><td>GET</td><td><code>/api/me</code></td><td>Get current logged-in user</td></tr>
+</table>
+
+<h3>Public Routes (3 routes)</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td>GET</td><td><code>/api/states</code></td><td>Get state → city mappings for filtering</td></tr>
+  <tr><td>GET</td><td><code>/api/restaurants</code></td><td>List restaurants (optional <code>?state=&amp;city=</code> filter)</td></tr>
+  <tr><td>GET</td><td><code>/api/restaurants/:id</code></td><td>Detail: restaurant + images + menu + tables</td></tr>
+</table>
+
+<h3>Customer Routes (4 routes)</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td>GET</td><td><code>/api/restaurants/:id/tables/available</code></td><td>Check available tables for date/time</td></tr>
+  <tr><td>POST</td><td><code>/api/restaurants/:id/reservations</code></td><td>Book a table</td></tr>
+  <tr><td>GET</td><td><code>/api/reservations</code></td><td>My booking history</td></tr>
+  <tr><td>PATCH</td><td><code>/api/reservations/:id</code></td><td>Cancel a reservation</td></tr>
+</table>
+
+<h3>Admin Routes (10+ routes)</h3>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td>POST</td><td><code>/api/admin/restaurant</code></td><td>Create restaurant profile</td></tr>
+  <tr><td>PUT</td><td><code>/api/admin/restaurant</code></td><td>Update restaurant profile</td></tr>
+  <tr><td>GET</td><td><code>/api/admin/restaurant</code></td><td>Get restaurant + images + menu + tables</td></tr>
+  <tr><td>POST</td><td><code>/api/admin/restaurant/images</code></td><td>Upload gallery photos</td></tr>
+  <tr><td>DELETE</td><td><code>/api/admin/restaurant/images/:id</code></td><td>Delete gallery photo</td></tr>
+  <tr><td>POST</td><td><code>/api/admin/menu</code></td><td>Add menu item</td></tr>
+  <tr><td>DELETE</td><td><code>/api/admin/menu/:id</code></td><td>Delete menu item</td></tr>
+  <tr><td>POST</td><td><code>/api/admin/tables</code></td><td>Add table</td></tr>
+  <tr><td>DELETE</td><td><code>/api/admin/tables/:id</code></td><td>Delete table</td></tr>
+  <tr><td>GET</td><td><code>/api/admin/reservations</code></td><td>View reservations (with filters)</td></tr>
+  <tr><td>PATCH</td><td><code>/api/admin/reservations/:id</code></td><td>Confirm / cancel reservation</td></tr>
+  <tr><td>GET</td><td><code>/api/admin/stats</code></td><td>Dashboard statistics</td></tr>
+</table>
+
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h2>6. Key Features</h2>
+
+<div class="two-col">
+  <div>
+    <h3>👤 Customer Features</h3>
+    <ol>
+      <li>Registration &amp; Login (role-based)</li>
+      <li>Location picker (state → city)</li>
+      <li>Restaurant browsing with cards</li>
+      <li>Restaurant detail — menu, photos, gallery</li>
+      <li>Table booking — date → time → table → confirm</li>
+      <li>My Bookings — view &amp; cancel</li>
+    </ol>
+  </div>
+  <div>
+    <h3>🏪 Admin Features</h3>
+    <ol>
+      <li>Restaurant creation &amp; profile editing</li>
+      <li>Menu management (add/delete, categories)</li>
+      <li>Table management (add/delete, capacity)</li>
+      <li>Photo gallery (upload/delete)</li>
+      <li>Reservation management (confirm/cancel)</li>
+      <li>Dashboard with live stats</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>7. Security Measures</h2>
+
+<table>
+  <tr><th>Feature</th><th>Implementation</th><th>Why</th></tr>
+  <tr><td><strong>Password Hashing</strong></td><td><code>bcrypt.hashSync(password, 10)</code></td><td>Salted hash, 10 rounds — prevents plaintext storage</td></tr>
+  <tr><td><strong>Session Auth</strong></td><td><code>express-session</code> with cookies</td><td>Session ID in cookie, data on server</td></tr>
+  <tr><td><strong>SQL Injection Prevention</strong></td><td><code>?</code> parameterized queries</td><td>mysql2 driver escapes all user input</td></tr>
+  <tr><td><strong>Role-based Access</strong></td><td><code>requireAuth</code>, <code>requireRestaurantAdmin</code> middleware</td><td>Customers can't access admin routes</td></tr>
+  <tr><td><strong>Input Validation</strong></td><td>Required fields, password ≥ 6 chars</td><td>Prevent empty/invalid data</td></tr>
+  <tr><td><strong>File Size Limit</strong></td><td>multer limit: 5MB</td><td>Prevent storage abuse</td></tr>
+  <tr><td><strong>Env Variables</strong></td><td><code>.env</code> + <code>dotenv</code></td><td>Credentials not in source code</td></tr>
+</table>
+
+<div class="highlight-box warning">
+  <strong>⚠️ If asked "How do you prevent SQL injection?"</strong>
+  "We use parameterized queries with <code>?</code> placeholders. The mysql2 driver automatically escapes all user input, so malicious SQL like <code>'; DROP TABLE users; --</code> is treated as a literal string."
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>8. Critical Code Flows</h2>
+
+<h3>Flow 1: How Table Booking Works</h3>
+<pre>
+1. Customer selects date + time slot on the UI
+2. Frontend calls: GET /api/restaurants/:id/tables/available?date=...&time_slot=...&guests=...
+3. Server queries: tables WHERE capacity >= guests 
+   AND NOT IN (booked tables for that slot where status != 'cancelled')
+4. Customer picks an available table → clicks "Book"
+5. Frontend calls: POST /api/restaurants/:id/reservations
+6. Server validates → checks for conflicts → INSERTs into reservations table
+7. Status = 'pending' → admin can confirm/cancel later
+</pre>
+
+<h3>Flow 2: How Authentication Works</h3>
+<pre>
+1. User submits email + password via login form
+2. Server finds user by email: SELECT * FROM users WHERE email = ?
+3. bcrypt.compareSync(inputPassword, storedHash) → true/false
+4. If match → store userId, role, userName in express-session
+5. Session ID sent as cookie to browser (maxAge: 24 hours)
+6. Every subsequent request includes the session cookie
+7. Middleware checks req.session.userId to verify authentication
+</pre>
+
+<h3>Flow 3: How Location Filtering Works</h3>
+<pre>
+1. Page load → GET /api/states → returns {"Maharashtra": ["Mumbai","Pune"], ...}
+2. Location picker overlay → user picks state → city dropdown populated dynamically
+3. Selection saved to sessionStorage (persists during browser session)
+4. GET /api/restaurants?state=Maharashtra&city=Mumbai
+5. Server builds dynamic WHERE clause with parameterized queries
+</pre>
+
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h2>9. MySQL Migration (SQLite → MySQL)</h2>
+
+<h3>Why MySQL Over SQLite?</h3>
+<table>
+  <tr><th>Aspect</th><th>SQLite</th><th>MySQL</th></tr>
+  <tr><td><strong>Concurrency</strong></td><td>Single writer at a time</td><td>Multiple concurrent connections</td></tr>
+  <tr><td><strong>Scalability</strong></td><td>File-based, single server</td><td>Client-server, millions of records</td></tr>
+  <tr><td><strong>Production Ready</strong></td><td>Good for dev / mobile</td><td>Industry standard for web apps</td></tr>
+  <tr><td><strong>Data Types</strong></td><td>Loose typing</td><td>Strict typing (DECIMAL, FLOAT)</td></tr>
+  <tr><td><strong>Network Access</strong></td><td>Local file only</td><td>Remote connections possible</td></tr>
+</table>
+
+<h3>Migration Challenges Solved</h3>
+<ol>
+  <li><strong>Sync → Async</strong> — SQLite was synchronous; MySQL requires <code>async/await</code> with Promises</li>
+  <li><strong>Reserved Word</strong> — <code>tables</code> is a MySQL reserved word → required backtick escaping</li>
+  <li><strong>DECIMAL returns strings</strong> — <code>item.price.toFixed()</code> crashed → fixed with <code>Number(item.price)</code></li>
+  <li><strong>FLOAT precision</strong> — rating showed <code>4.900000095367432</code> → fixed with <code>parseFloat().toFixed(1)</code></li>
+  <li><strong>Connection Pooling</strong> — MySQL needs a pool for efficient connection reuse</li>
+</ol>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>10. Project File Structure</h2>
+
+<pre>
+restaurant-reservation/
+├── server.js              → Express app, all API routes (454 lines)
+├── db.js                  → MySQL pool, table creation, seed data (387 lines)
+├── package.json           → 6 dependencies
+├── .env                   → DB credentials (gitignored)
+├── .env.example           → Template for collaborators
+├── public/
+│   ├── index.html         → Login page (landing)
+│   ├── register.html      → Registration with role selection
+│   ├── restaurants.html   → Browse restaurants + location filter
+│   ├── restaurant.html    → Detail page + booking form
+│   ├── my-reservations.html → Customer's booking history
+│   ├── admin.html         → Admin dashboard (5 tabs)
+│   ├── app.js             → All frontend JavaScript (792 lines)
+│   └── styles.css         → Dark theme styling (34KB)
+└── uploads/
+    ├── restaurants/       → Cover photos + gallery images
+    └── menu/              → Menu item images
+</pre>
+
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h2>11. Potential Viva / Q&A Questions (25+)</h2>
+
+<h3>Architecture & Design</h3>
+
+<div class="qa-item">
+  <div class="q">Q1: Why did you use Express.js?</div>
+  <div class="a">A: Lightweight, minimal, large ecosystem, easy middleware architecture, great for REST APIs.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q2: Why not use React/Angular for frontend?</div>
+  <div class="a">A: Vanilla JS reduces complexity and bundle size. For this scale, it demonstrates core JavaScript skills without framework abstraction.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q3: What is middleware? Examples from your project?</div>
+  <div class="a">A: Functions that execute between request and response. Examples: <code>requireAuth</code> (checks login), <code>requireRestaurantAdmin</code> (checks role), <code>express.json()</code> (parses JSON body), <code>multer</code> (handles file uploads).</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q4: What is a REST API?</div>
+  <div class="a">A: Representational State Transfer — uses HTTP methods (GET, POST, PUT, PATCH, DELETE) with resource-based URLs. Stateless protocol. We use JSON for data exchange.</div>
+</div>
+
+<h3>Database</h3>
+
+<div class="qa-item">
+  <div class="q">Q5: Why 6 tables? Why not fewer?</div>
+  <div class="a">A: Normalization — each entity (users, restaurants, images, menu, tables, reservations) is separate to avoid data duplication and maintain referential integrity.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q6: What is a foreign key?</div>
+  <div class="a">A: A column that references the primary key of another table, enforcing that the referenced record must exist. E.g., <code>reservations.table_id → tables.id</code>.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q7: What is ON DELETE CASCADE?</div>
+  <div class="a">A: When a parent record is deleted, all child records are automatically deleted. Deleting a restaurant auto-deletes its menu items, images, and tables.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q8: What is a connection pool?</div>
+  <div class="a">A: A cache of database connections (max 10). Instead of opening/closing connections per request, connections are borrowed and returned — much more efficient.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q9: What is DECIMAL(10,2) and why use it for price?</div>
+  <div class="a">A: Stores exact numbers with 10 total digits, 2 after decimal. Unlike FLOAT, no floating-point precision errors — critical for money calculations.</div>
+</div>
+
+<h3>Security</h3>
+
+<div class="qa-item">
+  <div class="q">Q10: How does bcrypt work?</div>
+  <div class="a">A: Generates a random salt, appends it to the password, hashes with multiple rounds (10). The salt is embedded in the hash. Even identical passwords produce different hashes.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q11: How do sessions work?</div>
+  <div class="a">A: Server creates a session object in memory, sends a session ID as a cookie. Browser sends this cookie with every request. Server looks up session data by ID.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q12: How do you prevent SQL injection?</div>
+  <div class="a">A: Parameterized queries with <code>?</code> placeholders. The mysql2 driver escapes all values, so <code>'; DROP TABLE users;--</code> is treated as a literal string.</div>
+</div>
+
+<h3>Functionality</h3>
+
+<div class="qa-item">
+  <div class="q">Q13: How do you prevent double booking?</div>
+  <div class="a">A: Before INSERT, we query: <code>SELECT id FROM reservations WHERE table_id=? AND date=? AND time_slot=? AND status != 'cancelled'</code>. Any result = booking rejected.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q14: How does file upload work?</div>
+  <div class="a">A: <code>multer</code> intercepts <code>multipart/form-data</code> requests. Files saved to <code>uploads/</code> with unique filenames (timestamp + random). The path is stored in the database.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q15: What are the reservation statuses?</div>
+  <div class="a">A: Three: <code>pending</code> (just booked), <code>confirmed</code> (admin approved), <code>cancelled</code> (by user or admin).</div>
+</div>
+
+<h3>Node.js Concepts</h3>
+
+<div class="qa-item">
+  <div class="q">Q16: What is async/await?</div>
+  <div class="a">A: Syntactic sugar over Promises. <code>async</code> marks a function as returning a Promise. <code>await</code> pauses execution until the Promise resolves. Makes async code read like synchronous.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q17: What is require() vs import?</div>
+  <div class="a">A: <code>require()</code> is CommonJS (Node.js default). <code>import</code> is ES Modules. We use CommonJS since it's standard for Node.js and needs no transpilation.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q18: What does express.static() do?</div>
+  <div class="a">A: Built-in middleware that serves static files (HTML, CSS, JS, images) from a directory. We use it for <code>public/</code> and <code>uploads/</code>.</div>
+</div>
+
+<h3>MySQL-Specific</h3>
+
+<div class="qa-item">
+  <div class="q">Q19: Difference between pool.execute() and pool.query()?</div>
+  <div class="a">A: <code>execute()</code> uses prepared statements (more secure, cached by MySQL). <code>query()</code> sends raw SQL. We use <code>execute()</code> for security.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q20: What is result.insertId?</div>
+  <div class="a">A: After an INSERT, MySQL returns the auto-generated ID of the new row. We use this to return the new record's ID to the client.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q21: Why backtick the word 'tables' in queries?</div>
+  <div class="a">A: <code>tables</code> is a reserved word in MySQL. Without backticks, MySQL interprets it as a keyword causing syntax errors.</div>
+</div>
+
+<h3>Advanced / Bonus</h3>
+
+<div class="qa-item">
+  <div class="q">Q22: What would you improve with more time?</div>
+  <div class="a">A: Payment integration (Razorpay), email notifications, reviews &amp; ratings, real-time updates with WebSockets, calendar view, mobile app.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q23: How would you deploy this to production?</div>
+  <div class="a">A: Cloud MySQL (AWS RDS / PlanetScale), Node.js on Railway/Render/EC2, reverse proxy (Nginx), HTTPS, Redis for session store.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q24: What is the difference between authentication and authorization?</div>
+  <div class="a">A: Authentication = verifying WHO you are (login). Authorization = verifying WHAT you can do (role check). We implement both.</div>
+</div>
+
+<div class="qa-item">
+  <div class="q">Q25: Why didn't you use an ORM like Sequelize?</div>
+  <div class="a">A: Raw SQL gives full control and better understanding of database operations. ORMs add abstraction — for learning purposes, raw queries are better.</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h2>12. Suggested Demo Flow</h2>
+
+<table>
+  <tr><th>#</th><th>Step</th><th>What to Show</th></tr>
+  <tr><td>1</td><td>Homepage</td><td>Login screen, UI design, dark theme</td></tr>
+  <tr><td>2</td><td>Register customer</td><td>Role selection (Customer vs Admin)</td></tr>
+  <tr><td>3</td><td>Location picker</td><td>State → City selection overlay</td></tr>
+  <tr><td>4</td><td>Browse restaurants</td><td>Cards with rating, cuisine, price range</td></tr>
+  <tr><td>5</td><td>Restaurant detail</td><td>Menu categories, gallery, description</td></tr>
+  <tr><td>6</td><td>Book a table</td><td>Date → Time → Available tables → Confirm</td></tr>
+  <tr><td>7</td><td>My Reservations</td><td>Booking with "pending" status</td></tr>
+  <tr><td>8</td><td>Switch to admin login</td><td>vikram@punjabigrill.com / admin123</td></tr>
+  <tr><td>9</td><td>Admin dashboard</td><td>Stats cards (totals, pending, confirmed)</td></tr>
+  <tr><td>10</td><td>Profile tab</td><td>Edit restaurant info</td></tr>
+  <tr><td>11</td><td>Menu tab</td><td>Add a new menu item live</td></tr>
+  <tr><td>12</td><td>Tables tab</td><td>Add a new table live</td></tr>
+  <tr><td>13</td><td>Reservations tab</td><td>Confirm the customer's booking</td></tr>
+  <tr><td>14</td><td>Back to customer</td><td>Status changed to "confirmed" ✅</td></tr>
+</table>
+
+<!-- ══════════════════════════════════════════════════ -->
+<h2>13. Quick One-Liners to Remember</h2>
+
+<div class="highlight-box tip">
+  <ul style="margin-left:16px;">
+    <li><strong>"6 dependencies, 6 tables, 20+ API endpoints"</strong> — shows you know the scope</li>
+    <li><strong>"bcrypt for hashing, sessions for auth, parameterized queries for SQL injection"</strong></li>
+    <li><strong>"Connection pool with max 10 connections for efficient MySQL access"</strong></li>
+    <li><strong>"ON DELETE CASCADE ensures referential integrity"</strong></li>
+    <li><strong>"DECIMAL for price, FLOAT for ratings — different precision needs"</strong></li>
+    <li><strong>"async/await throughout — every database call is non-blocking"</strong></li>
+    <li><strong>"multipart/form-data via multer for image uploads"</strong></li>
+    <li><strong>"Dynamic WHERE clauses for location-based filtering"</strong></li>
+    <li><strong>"Double-booking prevented by conflict check before INSERT"</strong></li>
+  </ul>
+</div>
+
+<hr class="section-divider">
+
+<div class="highlight-box tip" style="text-align:center; font-size:11pt;">
+  <strong>🎯 Before the presentation:</strong> Make sure MySQL is running → run <code>node server.js</code> → have two browser tabs ready (customer + admin). <br> Good luck! 🎉
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover and book tables at the best restaurants near you.">
+  <title>DineReserve — Restaurant Reservations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand"><span class="icon">🍽️</span> DineReserve</a>
+      <div class="navbar-links" id="nav-links">
+        <a href="/">Login</a>
+        <a href="/register" class="btn-nav-primary">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">✨ Multi-Restaurant Booking Platform</div>
+    <h1>Discover & Reserve <span class="gold">Your Perfect Table</span></h1>
+    <p>Browse top restaurants, explore their menus and photos, and book your table online in seconds.</p>
+
+    <div class="auth-card" style="text-align:left;">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your account</p>
+      <div id="login-alert" class="alert alert-error"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+      <div class="auth-footer">Don't have an account? <a href="/register">Create one</a></div>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+  <script>initLoginPage();</script>
+</body>
+
+</html>

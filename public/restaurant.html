@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View restaurant details, menu, and book a table.">
+    <title>Restaurant Details — DineReserve</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span class="icon">🍽️</span> DineReserve</a>
+            <div class="navbar-links" id="nav-links"></div>
+        </div>
+    </nav>
+
+    <div class="container rest-detail">
+        <!-- Hero -->
+        <div class="rest-hero" id="rest-hero">
+            <div class="skeleton" style="height:350px;border-radius:var(--radius-xl);"></div>
+        </div>
+
+        <div class="rest-content">
+            <!-- Left: Info + Menu -->
+            <div>
+                <!-- About -->
+                <div class="section-card">
+                    <h2 class="section-title">📖 About</h2>
+                    <p id="rest-description" style="color:var(--text-secondary);line-height:1.7;"></p>
+                </div>
+
+                <!-- Gallery -->
+                <div class="section-card" id="gallery-section" style="display:none;">
+                    <h2 class="section-title">📸 Photos</h2>
+                    <div class="gallery-grid" id="rest-gallery"></div>
+                </div>
+
+                <!-- Menu -->
+                <div class="section-card">
+                    <h2 class="section-title">📜 Menu</h2>
+                    <div id="rest-menu">
+                        <p style="color:var(--text-muted)">Loading menu...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Booking Sidebar -->
+            <div>
+                <div class="section-card booking-sidebar">
+                    <h2 class="section-title">📝 Book a Table</h2>
+                    <div id="booking-alert" class="alert alert-error"></div>
+                    <form id="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="res-date">Date</label>
+                                <input type="date" id="res-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="res-time">Time</label>
+                                <select id="res-time" required>
+                                    <option value="">Select</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="11:30 AM">11:30 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="12:30 PM">12:30 PM</option>
+                                    <option value="1:00 PM">1:00 PM</option>
+                                    <option value="1:30 PM">1:30 PM</option>
+                                    <option value="2:00 PM">2:00 PM</option>
+                                    <option value="5:00 PM">5:00 PM</option>
+                                    <option value="5:30 PM">5:30 PM</option>
+                                    <option value="6:00 PM">6:00 PM</option>
+                                    <option value="6:30 PM">6:30 PM</option>
+                                    <option value="7:00 PM">7:00 PM</option>
+                                    <option value="7:30 PM">7:30 PM</option>
+                                    <option value="8:00 PM">8:00 PM</option>
+                                    <option value="8:30 PM">8:30 PM</option>
+                                    <option value="9:00 PM">9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-guests">Guests</label>
+                            <select id="res-guests" required>
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7 Guests</option>
+                                <option value="8">8 Guests</option>
+                                <option value="9">9 Guests</option>
+                                <option value="10">10 Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Available Tables</label>
+                            <div class="table-grid" id="table-grid">
+                                <p style="color:var(--text-muted);font-size:0.9rem;">Select date & time to see tables.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-notes">Special Requests <span
+                                    style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+                            <textarea id="res-notes" rows="2" placeholder="Dietary needs, celebrations..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">🍽️ Book This Table</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SIMILAR RESTAURANTS ═══ -->
+        <div class="recommendations-section" id="similar-section" style="display:none; margin-top:32px;">
+            <h2 class="reco-section-title">🍽️ Similar Restaurants You May Like</h2>
+            <div class="reco-scroll" id="similar-scroll"></div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>initRestaurantPage();</script>
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Restaurant admin dashboard — manage your restaurant profile, menu, photos, tables and reservations.">
+    <title>Admin Dashboard — DineReserve</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span class="icon">🍽️</span> DineReserve</a>
+            <div class="navbar-links" id="nav-links"></div>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+
+        <!-- ═══ NO RESTAURANT YET ═══ -->
+        <div id="no-restaurant" style="display:none;">
+            <div class="dashboard-header">
+                <h1>🏪 Set Up Your Restaurant</h1>
+            </div>
+            <div class="section-card" style="max-width:600px;">
+                <h2 class="section-title"> Create Restaurant Profile</h2>
+                <form id="create-restaurant-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Restaurant Name *</label>
+                        <input type="text" name="name" placeholder="e.g. La Piazza Italiana" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cuisine Type *</label>
+                        <select name="cuisine" required>
+                            <option value="">Select cuisine</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="French">French</option>
+                            <option value="Thai">Thai</option>
+                            <option value="American">American</option>
+                            <option value="Mediterranean">Mediterranean</option>
+                            <option value="Korean">Korean</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="3"
+                            placeholder="Tell customers about your restaurant..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" name="address" placeholder="123 MG Road">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>State *</label>
+                            <select name="state" id="create-state" required>
+                                <option value="">Select state</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Goa">Goa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" name="city" placeholder="e.g. Mumbai" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" name="phone" placeholder="+91 22 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label>Price Range</label>
+                            <select name="price_range">
+                                <option value="₹">₹ — Budget</option>
+                                <option value="₹₹" selected>₹₹ — Moderate</option>
+                                <option value="₹₹₹">₹₹₹ — Upscale</option>
+                                <option value="₹₹₹₹">₹₹₹₹ — Fine Dining</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cover Photo</label>
+                        <input type="file" name="cover_image" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Restaurant</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ═══ HAS RESTAURANT ═══ -->
+        <div id="has-restaurant" style="display:none;">
+            <div class="dashboard-header">
+                <h1>📊 Restaurant Dashboard</h1>
+                <span class="ai-badge">🧠 Smart Analytics Enabled</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card skeleton" style="height:120px;"></div>
+                <div class="stat-card skeleton" style="height:120px;"></div>
+                <div class="stat-card skeleton" style="height:120px;"></div>
+                <div class="stat-card skeleton" style="height:120px;"></div>
+                <div class="stat-card skeleton" style="height:120px;"></div>
+                <div class="stat-card skeleton" style="height:120px;"></div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab-reservations">Reservations</button>
+                <button class="tab-btn" data-tab="tab-analytics">📈 Analytics</button>
+                <button class="tab-btn" data-tab="tab-profile"> Profile</button>
+                <button class="tab-btn" data-tab="tab-gallery"> Photos</button>
+                <button class="tab-btn" data-tab="tab-menu">Menu</button>
+                <button class="tab-btn" data-tab="tab-tables"> Tables</button>
+            </div>
+
+            <!-- ── TAB: Reservations ── -->
+            <div class="tab-panel active" id="tab-reservations">
+                <div class="reservations-card">
+                    <div class="filter-bar">
+                        <input type="date" id="filter-date" title="Filter by date">
+                        <select id="filter-status">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div id="admin-reservations">
+                        <div class="skeleton" style="height:200px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TAB: Analytics ── -->
+            <div class="tab-panel" id="tab-analytics">
+                <!-- Customer Insights Cards -->
+                <div class="section-card">
+                    <h2 class="section-title">👥 Customer Insights</h2>
+                    <div class="analytics-insights-grid" id="customer-insights-grid">
+                        <div class="insight-card">
+                            <div class="insight-icon">👤</div>
+                            <div class="insight-value" id="insight-total-customers">—</div>
+                            <div class="insight-label">Unique Customers</div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">🔁</div>
+                            <div class="insight-value" id="insight-repeat-customers">—</div>
+                            <div class="insight-label">Repeat Customers</div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">📊</div>
+                            <div class="insight-value" id="insight-retention">—</div>
+                            <div class="insight-label">Retention Rate</div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">❌</div>
+                            <div class="insight-value" id="insight-cancel-rate">—</div>
+                            <div class="insight-label">Cancellation Rate</div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">👥</div>
+                            <div class="insight-value" id="insight-avg-party">—</div>
+                            <div class="insight-label">Avg Party Size</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 1 -->
+                <div class="analytics-charts-row">
+                    <div class="section-card analytics-chart-card">
+                        <h2 class="section-title">⏰ Peak Hours</h2>
+                        <p class="chart-subtitle">Most popular booking times</p>
+                        <div class="chart-container">
+                            <canvas id="peak-hours-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="section-card analytics-chart-card">
+                        <h2 class="section-title">📅 Booking Trends</h2>
+                        <p class="chart-subtitle">Reservations over the last 30 days</p>
+                        <div class="chart-container">
+                            <canvas id="daily-trend-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 2 -->
+                <div class="analytics-charts-row">
+                    <div class="section-card analytics-chart-card">
+                        <h2 class="section-title">🪑 Popular Tables</h2>
+                        <p class="chart-subtitle">Table booking frequency</p>
+                        <div class="chart-container">
+                            <canvas id="popular-tables-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="section-card analytics-chart-card">
+                        <h2 class="section-title">👥 Guest Distribution</h2>
+                        <p class="chart-subtitle">Party size breakdown</p>
+                        <div class="chart-container">
+                            <canvas id="guest-dist-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heatmap -->
+                <div class="section-card">
+                    <h2 class="section-title">🗓️ Weekly Booking Heatmap</h2>
+                    <p class="chart-subtitle">When your restaurant is busiest</p>
+                    <div class="heatmap-container" id="weekly-heatmap"></div>
+                </div>
+            </div>
+
+            <!-- ── TAB: Profile ── -->
+            <div class="tab-panel" id="tab-profile">
+                <div class="section-card" style="max-width:600px;">
+                    <h2 class="section-title">Restaurant Profile</h2>
+                    <div id="prof-cover-preview" style="margin-bottom:16px;"></div>
+                    <form id="profile-form" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="name" id="prof-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cuisine</label>
+                            <select name="cuisine" id="prof-cuisine" required>
+                                <option value="Italian">Italian</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="Indian">Indian</option>
+                                <option value="Chinese">Chinese</option>
+                                <option value="Mexican">Mexican</option>
+                                <option value="French">French</option>
+                                <option value="Thai">Thai</option>
+                                <option value="American">American</option>
+                                <option value="Mediterranean">Mediterranean</option>
+                                <option value="Korean">Korean</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea name="description" id="prof-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" name="address" id="prof-address">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>State</label>
+                                <select name="state" id="prof-state">
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Goa">Goa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" id="prof-city">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" name="phone" id="prof-phone">
+                            </div>
+                            <div class="form-group">
+                                <label>Price Range</label>
+                                <select name="price_range" id="prof-price">
+                                    <option value="₹">₹</option>
+                                    <option value="₹₹">₹₹</option>
+                                    <option value="₹₹₹">₹₹₹</option>
+                                    <option value="₹₹₹₹">₹₹₹₹</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Update Cover Photo</label>
+                            <input type="file" name="cover_image" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ── TAB: Gallery ── -->
+            <div class="tab-panel" id="tab-gallery">
+                <div class="section-card">
+                    <h2 class="section-title">📸 Photo Gallery</h2>
+                    <div class="dropzone" id="gallery-dropzone">
+                        <div class="drop-icon">📷</div>
+                        <p>Click to upload photos</p>
+                        <input type="file" id="gallery-file-input" accept="image/*" multiple>
+                    </div>
+                    <div class="gallery-grid" id="admin-gallery"></div>
+                </div>
+            </div>
+
+            <!-- ── TAB: Menu ── -->
+            <div class="tab-panel" id="tab-menu">
+                <div class="section-card">
+                    <h2 class="section-title"> Menu Items</h2>
+
+                    <!-- Add Menu Item -->
+                    <form id="add-menu-form" enctype="multipart/form-data"
+                        style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:24px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);">
+                        <div class="form-group" style="flex:1;min-width:150px;margin-bottom:0;">
+                            <label>Name *</label>
+                            <input type="text" name="name" placeholder="Dish name" required>
+                        </div>
+                        <div class="form-group" style="flex:1;min-width:150px;margin-bottom:0;">
+                            <label>Category *</label>
+                            <select name="category" required>
+                                <option value="Starters">Starters</option>
+                                <option value="Mains">Mains</option>
+                                <option value="Desserts">Desserts</option>
+                                <option value="Drinks">Drinks</option>
+                                <option value="Sides">Sides</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="width:100px;margin-bottom:0;">
+                            <label>Price *</label>
+                            <input type="number" name="price" step="0.01" min="0" placeholder="9.99" required>
+                        </div>
+                        <div class="form-group" style="flex:2;min-width:200px;margin-bottom:0;">
+                            <label>Description</label>
+                            <input type="text" name="description" placeholder="Short description">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Image</label>
+                            <input type="file" name="menu_image" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">+ Add Item</button>
+                    </form>
+
+                    <div id="admin-menu-list">
+                        <div class="skeleton" style="height:200px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TAB: Tables ── -->
+            <div class="tab-panel" id="tab-tables">
+                <div class="section-card">
+                    <h2 class="section-title">Manage Tables</h2>
+
+                    <!-- Add Table -->
+                    <form id="add-table-form"
+                        style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:24px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);">
+                        <div class="form-group" style="flex:1;min-width:150px;margin-bottom:0;">
+                            <label>Table Name *</label>
+                            <input type="text" id="tbl-name" placeholder="e.g. Window Seat A1" required>
+                        </div>
+                        <div class="form-group" style="width:100px;margin-bottom:0;">
+                            <label>Capacity *</label>
+                            <input type="number" id="tbl-capacity" min="1" max="20" placeholder="4" required>
+                        </div>
+                        <div class="form-group" style="flex:1;min-width:150px;margin-bottom:0;">
+                            <label>Description</label>
+                            <input type="text" id="tbl-desc" placeholder="Cozy corner table">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">+ Add Table</button>
+                    </form>
+
+                    <div id="admin-tables-list">
+                        <div class="skeleton" style="height:200px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>initAdminPage();</script>
+</body>
+
+</html>

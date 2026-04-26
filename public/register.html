@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your account — customer or restaurant owner.">
+    <title>Sign Up — DineReserve</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span class="icon"></span> DineReserve</a>
+            <div class="navbar-links" id="nav-links">
+                <a href="/">Login</a>
+                <a href="/register" class="btn-nav-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="auth-page">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join as a customer or restaurant owner</p>
+            <div id="register-alert" class="alert alert-error"></div>
+
+            <!-- Role Toggle -->
+            <div class="role-toggle">
+                <input type="radio" name="role" id="role-customer" value="customer" checked>
+                <label for="role-customer"> Customer</label>
+                <input type="radio" name="role" id="role-admin" value="restaurant_admin">
+                <label for="role-admin"> Restaurant Owner</label>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="••••••••" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+            <div class="auth-footer">Already have an account? <a href="/">Sign in</a></div>
+        </div>
+    </section>
+
+    <script src="/app.js"></script>
+    <script>initRegisterPage();</script>
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and discover restaurants to book your table.">
+    <title>Browse Restaurants — DineReserve</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span class="icon">🍽️</span> DineReserve</a>
+            <div class="navbar-links" id="nav-links"></div>
+        </div>
+    </nav>
+
+    <!-- ═══ LOCATION PICKER OVERLAY ═══ -->
+    <div class="location-overlay" id="location-overlay">
+        <div class="location-picker">
+            <div class="location-picker-icon">📍</div>
+            <h2 class="location-picker-title">Where are you dining?</h2>
+            <p class="location-picker-subtitle">Select your state and city to discover the best restaurants near you.</p>
+
+            <div class="location-picker-form">
+                <div class="location-field">
+                    <label for="picker-state">State</label>
+                    <select id="picker-state" class="location-input">
+                        <option value="">Choose your state</option>
+                    </select>
+                </div>
+                <div class="location-field" id="picker-city-field" style="display:none;">
+                    <label for="picker-city">City</label>
+                    <select id="picker-city" class="location-input">
+                        <option value="">Choose your city</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-full location-btn" id="picker-submit" disabled>
+                    🍽️ Show Restaurants
+                </button>
+            </div>
+
+            <button class="location-skip" id="picker-skip">or browse all restaurants →</button>
+        </div>
+    </div>
+
+    <!-- ═══ MAIN CONTENT (hidden until location is picked) ═══ -->
+    <div class="container dashboard" id="main-content" style="display:none;">
+        <h1 class="page-title">🍽️ Discover Restaurants</h1>
+        <p class="page-subtitle">Browse our curated selection of restaurants. View menus, photos, and book your perfect
+            table.</p>
+
+        <!-- ═══ SMART SEARCH BAR ═══ -->
+        <div class="smart-search-wrapper" id="smart-search-wrapper">
+            <div class="smart-search-bar">
+                <span class="smart-search-icon">🔍</span>
+                <input type="text" id="smart-search-input" class="smart-search-input"
+                    placeholder="Try: &quot;Best biryani in Hyderabad&quot; or &quot;cheap vegetarian food&quot; or &quot;romantic dinner in Mumbai&quot;"
+                    autocomplete="off">
+                <button class="smart-search-btn" id="smart-search-btn" title="Search">
+                    <span class="smart-search-btn-icon">→</span>
+                </button>
+            </div>
+            <div class="smart-search-tags">
+                <button class="search-tag" data-query="Best rated restaurants">⭐ Best rated</button>
+                <button class="search-tag" data-query="Budget friendly food">💰 Budget friendly</button>
+                <button class="search-tag" data-query="Best biryani">🍚 Biryani</button>
+                <button class="search-tag" data-query="South Indian dosa idli">🥘 South Indian</button>
+                <button class="search-tag" data-query="Fine dining">✨ Fine dining</button>
+                <button class="search-tag" data-query="Seafood and fish">🐟 Seafood</button>
+            </div>
+            <div class="smart-search-results-info" id="search-results-info" style="display:none;">
+                <div class="search-summary" id="search-summary"></div>
+                <div class="search-filters" id="search-filters"></div>
+                <button class="btn btn-sm clear-search-btn" id="clear-search-btn">✕ Clear Search</button>
+            </div>
+        </div>
+
+        <!-- Location Filter Bar -->
+        <div class="city-filter-bar" id="city-filter-bar">
+            <div class="city-filter-inner">
+                <span class="city-filter-icon">📍</span>
+                <label class="city-filter-label" for="state-select">Location</label>
+                <select id="state-select" class="city-select">
+                    <option value="all">All States</option>
+                </select>
+                <select id="city-select" class="city-select">
+                    <option value="all">All Cities</option>
+                </select>
+                <button class="city-change-btn" id="change-location-btn" title="Change location">🔄</button>
+            </div>
+        </div>
+
+        <!-- ═══ RECOMMENDATIONS: Trending Cuisines ═══ -->
+        <div class="recommendations-section" id="trending-cuisines-section" style="display:none;">
+            <h2 class="reco-section-title">🔥 Trending Cuisines</h2>
+            <div class="trending-cuisines-grid" id="trending-cuisines-grid"></div>
+        </div>
+
+        <!-- ═══ RECOMMENDATIONS: Popular Now ═══ -->
+        <div class="recommendations-section" id="popular-section" style="display:none;">
+            <h2 class="reco-section-title">🏆 Popular This Week</h2>
+            <p class="reco-section-subtitle">Most booked restaurants by our diners</p>
+            <div class="reco-scroll" id="popular-scroll"></div>
+        </div>
+
+        <!-- ═══ RECOMMENDATIONS: For You ═══ -->
+        <div class="recommendations-section" id="for-you-section" style="display:none;">
+            <h2 class="reco-section-title">✨ Recommended For You</h2>
+            <p class="reco-section-subtitle" id="for-you-subtitle">Based on your dining preferences</p>
+            <div class="reco-scroll" id="for-you-scroll"></div>
+        </div>
+
+        <!-- ═══ ALL RESTAURANTS GRID ═══ -->
+        <h2 class="reco-section-title" style="margin-top:32px;">📋 All Restaurants</h2>
+        <div class="restaurant-grid" id="restaurants-grid">
+            <div class="skeleton" style="height:300px;border-radius:var(--radius-xl);"></div>
+            <div class="skeleton" style="height:300px;border-radius:var(--radius-xl);"></div>
+            <div class="skeleton" style="height:300px;border-radius:var(--radius-xl);"></div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>initRestaurantsPage();</script>
+</body>
+
+</html>
