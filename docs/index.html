@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DineReserve — An AI-powered smart restaurant reservation system with natural language search, personalized recommendations, and analytics.">
+  <title>DineReserve — Smart Restaurant Reservation System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════ Reset & Tokens ═══════════════════════════ */
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-card-hover: rgba(255,255,255,0.07);
+      --bg-glass: rgba(255,255,255,0.06);
+      --border-glass: rgba(255,255,255,0.08);
+      --border-glass-hover: rgba(255,255,255,0.15);
+      --text-primary: #f0f0f5;
+      --text-secondary: #8a8a9a;
+      --text-muted: #55556a;
+      --accent: #c9a96e;
+      --accent-hover: #ddbf88;
+      --accent-glow: rgba(201,169,110,0.25);
+      --accent-gradient: linear-gradient(135deg, #c9a96e 0%, #e8c87e 50%, #c9a96e 100%);
+      --success: #34d399;
+      --info: #60a5fa;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 30px var(--accent-glow);
+      --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(201,169,110,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(201,169,110,0.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+    a{color:var(--accent);text-decoration:none;transition:var(--transition)}
+    a:hover{color:var(--accent-hover)}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg-secondary)}
+    ::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:3px}
+
+    /* ═══════════════════════════ Utilities ═══════════════════════════ */
+    .container{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+    .gold{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .text-center{text-align:center}
+
+    /* ═══════════════════════════ Navbar ═══════════════════════════ */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-glass);padding:0 24px;transition:var(--transition)}
+    .navbar.scrolled{background:rgba(10,10,15,0.95);box-shadow:0 4px 30px rgba(0,0,0,0.4)}
+    .navbar-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+    .navbar-brand{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--text-primary)}
+    .navbar-brand .icon{font-size:1.6rem}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-links a{padding:8px 18px;border-radius:8px;font-size:0.9rem;font-weight:500;color:var(--text-secondary);transition:var(--transition)}
+    .nav-links a:hover{color:var(--text-primary);background:var(--bg-glass)}
+    .btn-nav{background:var(--accent-gradient);color:#0a0a0f !important;font-weight:600 !important;border-radius:8px;padding:9px 22px}
+    .btn-nav:hover{box-shadow:var(--shadow-glow);transform:translateY(-1px)}
+
+    /* ═══════════════════════════ Hero ═══════════════════════════ */
+    .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100vh;padding:120px 24px 80px;position:relative}
+    .hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .hero-particles span{position:absolute;width:4px;height:4px;background:var(--accent);border-radius:50%;opacity:0;animation:float-up linear infinite}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:100px;font-size:0.82rem;font-weight:500;color:var(--accent);margin-bottom:32px;animation:fadeInDown 0.6s ease}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:700;line-height:1.08;margin-bottom:24px;animation:fadeInUp 0.8s ease}
+    .hero p{font-size:1.15rem;color:var(--text-secondary);max-width:560px;margin-bottom:44px;animation:fadeInUp 1s ease}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeInUp 1.1s ease}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border:none;border-radius:var(--radius-md);font-family:inherit;font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none}
+    .btn-primary{background:var(--accent-gradient);color:#0a0a0f}
+    .btn-primary:hover{box-shadow:var(--shadow-glow);transform:translateY(-2px);color:#0a0a0f}
+    .btn-outline{background:transparent;color:var(--text-primary);border:1px solid var(--border-glass)}
+    .btn-outline:hover{border-color:var(--border-glass-hover);background:var(--bg-card-hover);transform:translateY(-2px);color:var(--text-primary)}
+
+    /* ═══════════════════════════ Screenshots ═══════════════════════════ */
+    .screenshots{padding:100px 0;position:relative;z-index:1}
+    .section-label{display:inline-flex;align-items:center;gap:8px;padding:5px 16px;background:var(--bg-glass);border:1px solid var(--border-glass);border-radius:100px;font-size:0.78rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:16px}
+    .section-subtitle{color:var(--text-secondary);font-size:1.05rem;max-width:520px;margin:0 auto 56px}
+    .screenshot-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+    .screenshot-tab{padding:10px 24px;border-radius:100px;font-size:0.88rem;font-weight:500;cursor:pointer;border:1px solid var(--border-glass);background:transparent;color:var(--text-secondary);font-family:inherit;transition:var(--transition)}
+    .screenshot-tab:hover{border-color:var(--border-glass-hover);color:var(--text-primary)}
+    .screenshot-tab.active{background:var(--accent-gradient);color:#0a0a0f;border-color:transparent;font-weight:600}
+    .screenshot-display{position:relative;max-width:900px;margin:0 auto;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border-glass);box-shadow:var(--shadow-lg);background:var(--bg-secondary)}
+    .screenshot-display img{width:100%;height:auto;display:block;transition:opacity 0.5s ease}
+    .screenshot-display img.hidden{display:none;opacity:0}
+    .screenshot-glow{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);width:60%;height:80px;background:var(--accent);filter:blur(80px);opacity:0.15;pointer-events:none}
+
+    /* ═══════════════════════════ Features ═══════════════════════════ */
+    .features{padding:100px 0;position:relative;z-index:1}
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+    .feature-card{background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:36px 32px;backdrop-filter:blur(10px);transition:var(--transition);position:relative;overflow:hidden}
+    .feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent-gradient);opacity:0;transition:var(--transition)}
+    .feature-card:hover{border-color:var(--border-glass-hover);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .feature-card:hover::before{opacity:1}
+    .feature-icon{width:56px;height:56px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:20px;background:var(--bg-glass);border:1px solid var(--border-glass)}
+    .feature-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;margin-bottom:10px}
+    .feature-desc{color:var(--text-secondary);font-size:0.92rem;line-height:1.65}
+
+    /* ═══════════════════════════ Tech Stack ═══════════════════════════ */
+    .tech-stack{padding:100px 0;position:relative;z-index:1}
+    .tech-grid{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+    .tech-item{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 24px;min-width:140px;background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);transition:var(--transition);cursor:default}
+    .tech-item:hover{border-color:var(--border-glass-hover);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .tech-logo{font-size:2.2rem}
+    .tech-name{font-weight:600;font-size:0.9rem}
+    .tech-role{color:var(--text-muted);font-size:0.78rem}
+
+    /* ═══════════════════════════ Architecture ═══════════════════════════ */
+    .architecture{padding:100px 0;position:relative;z-index:1}
+    .arch-flow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:48px}
+    .arch-node{padding:20px 28px;background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-lg);text-align:center;min-width:150px;transition:var(--transition)}
+    .arch-node:hover{border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
+    .arch-node-icon{font-size:1.8rem;margin-bottom:8px}
+    .arch-node-label{font-weight:600;font-size:0.88rem;margin-bottom:4px}
+    .arch-node-sub{color:var(--text-muted);font-size:0.78rem}
+    .arch-arrow{color:var(--accent);font-size:1.4rem;opacity:0.5}
+
+    /* ═══════════════════════════ CTA ═══════════════════════════ */
+    .cta{padding:120px 0;position:relative;z-index:1}
+    .cta-card{background:var(--bg-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:64px 48px;text-align:center;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+    .cta-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,var(--accent-glow) 0%,transparent 50%);opacity:0.3;pointer-events:none}
+    .cta-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin-bottom:16px;position:relative}
+    .cta-text{color:var(--text-secondary);font-size:1.05rem;max-width:480px;margin:0 auto 36px;position:relative}
+    .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+    /* ═══════════════════════════ Footer ═══════════════════════════ */
+    footer{border-top:1px solid var(--border-glass);padding:32px 0;text-align:center;color:var(--text-muted);font-size:0.85rem;position:relative;z-index:1}
+    footer a{color:var(--text-secondary)}
+    footer a:hover{color:var(--accent)}
+
+    /* ═══════════════════════════ Animations ═══════════════════════════ */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float-up{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}100%{transform:translateY(-20vh) scale(1);opacity:0}}
+
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ═══════════════════════════ Responsive ═══════════════════════════ */
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .features-grid{grid-template-columns:1fr}
+      .arch-flow{flex-direction:column}
+      .arch-arrow{transform:rotate(90deg)}
+      .cta-card{padding:40px 24px}
+      .hero{padding:100px 20px 60px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ Navbar ═══════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="navbar-brand"><span class="icon">🍽️</span> DineReserve</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Preview</a>
+      <a href="#tech">Tech Stack</a>
+      <a href="https://github.com/sage106/restaurant-reservation" target="_blank" class="btn-nav">⭐ GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ Hero ═══════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-badge">🤖 Powered by Google Gemini AI</div>
+  <h1>Smart Restaurant<br><span class="gold">Reservation System</span></h1>
+  <p>An AI-powered multi-restaurant marketplace with natural language smart search, personalized recommendations, and real-time analytics dashboard.</p>
+  <div class="hero-btns">
+    <a href="https://github.com/sage106/restaurant-reservation" target="_blank" class="btn btn-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      View on GitHub
+    </a>
+    <a href="#features" class="btn btn-outline">Explore Features →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Screenshots ═══════════════════════════ -->
+<section class="screenshots text-center" id="screenshots">
+  <div class="container">
+    <div class="section-label">📸 Preview</div>
+    <h2 class="section-title">See It <span class="gold">In Action</span></h2>
+    <p class="section-subtitle">A premium dark-mode interface with glassmorphism design, smooth animations, and intuitive user experience.</p>
+    <div class="screenshot-tabs">
+      <button class="screenshot-tab active" onclick="showScreenshot(0)">🏠 Browse Restaurants</button>
+      <button class="screenshot-tab" onclick="showScreenshot(1)">📅 Book a Table</button>
+      <button class="screenshot-tab" onclick="showScreenshot(2)">📊 Analytics Dashboard</button>
+    </div>
+    <div class="screenshot-display reveal">
+      <img src="images/screenshot-browse.png" alt="Browse restaurants view" id="ss-0">
+      <img src="images/screenshot-booking.png" alt="Restaurant booking view" id="ss-1" class="hidden">
+      <img src="images/screenshot-analytics.png" alt="Analytics dashboard view" id="ss-2" class="hidden">
+      <div class="screenshot-glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Features ═══════════════════════════ -->
+<section class="features" id="features">
+  <div class="container text-center">
+    <div class="section-label">✨ Features</div>
+    <h2 class="section-title">Everything You <span class="gold">Need</span></h2>
+    <p class="section-subtitle">Built with modern technologies and AI integration for a complete restaurant management experience.</p>
+    <div class="features-grid">
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">AI Smart Search</div>
+        <div class="feature-desc">Natural language search powered by Google Gemini API. Ask things like "romantic Italian place for 2 in Mumbai" and get instant results.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">💡</div>
+        <div class="feature-title">Smart Recommendations</div>
+        <div class="feature-desc">Personalized restaurant suggestions based on your booking history, cuisine preferences, and dining patterns using AI-driven analysis.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Analytics Dashboard</div>
+        <div class="feature-desc">Real-time insights for admins — peak hours, booking trends, cuisine popularity, and customer behavior analytics with interactive charts.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📍</div>
+        <div class="feature-title">Location-Based Discovery</div>
+        <div class="feature-desc">Filter restaurants by state and city across India. Mandatory location selection ensures relevant, nearby results every time.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏪</div>
+        <div class="feature-title">Multi-Restaurant Marketplace</div>
+        <div class="feature-desc">A complete marketplace where multiple restaurants list their profiles, menus, photos, and accept reservations from a unified platform.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">Role-Based Access</div>
+        <div class="feature-desc">Separate dashboards for customers and restaurant admins. Secure authentication with bcrypt hashing and session management.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Tech Stack ═══════════════════════════ -->
+<section class="tech-stack text-center" id="tech">
+  <div class="container">
+    <div class="section-label">⚡ Tech Stack</div>
+    <h2 class="section-title">Built <span class="gold">With</span></h2>
+    <p class="section-subtitle">A robust full-stack architecture using industry-standard technologies.</p>
+    <div class="tech-grid">
+      <div class="tech-item reveal">
+        <div class="tech-logo">🟢</div>
+        <div class="tech-name">Node.js</div>
+        <div class="tech-role">Runtime</div>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-logo">⚡</div>
+        <div class="tech-name">Express.js</div>
+        <div class="tech-role">Backend</div>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-logo">🐬</div>
+        <div class="tech-name">MySQL</div>
+        <div class="tech-role">Database</div>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-logo">🤖</div>
+        <div class="tech-name">Gemini AI</div>
+        <div class="tech-role">Intelligence</div>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-logo">🔒</div>
+        <div class="tech-name">bcrypt.js</div>
+        <div class="tech-role">Security</div>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-logo">📁</div>
+        <div class="tech-name">Multer</div>
+        <div class="tech-role">Uploads</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Architecture ═══════════════════════════ -->
+<section class="architecture text-center" id="architecture">
+  <div class="container">
+    <div class="section-label">🏗️ Architecture</div>
+    <h2 class="section-title">System <span class="gold">Overview</span></h2>
+    <p class="section-subtitle">Clean MVC-inspired architecture with clear separation of concerns.</p>
+    <div class="arch-flow reveal">
+      <div class="arch-node">
+        <div class="arch-node-icon">🌐</div>
+        <div class="arch-node-label">Client</div>
+        <div class="arch-node-sub">HTML / CSS / JS</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <div class="arch-node-icon">⚡</div>
+        <div class="arch-node-label">Express API</div>
+        <div class="arch-node-sub">REST Endpoints</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <div class="arch-node-icon">🤖</div>
+        <div class="arch-node-label">Gemini AI</div>
+        <div class="arch-node-sub">NLP + Recommendations</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <div class="arch-node-icon">🐬</div>
+        <div class="arch-node-label">MySQL</div>
+        <div class="arch-node-sub">Persistent Storage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CTA ═══════════════════════════ -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-card reveal">
+      <h2 class="cta-title">Ready to <span class="gold">Explore?</span></h2>
+      <p class="cta-text">Clone the repository, set up your environment, and launch the smart reservation system locally in minutes.</p>
+      <div class="cta-btns">
+        <a href="https://github.com/sage106/restaurant-reservation" target="_blank" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Clone Repository
+        </a>
+        <a href="https://github.com/sage106/restaurant-reservation#-getting-started" target="_blank" class="btn btn-outline">📖 Setup Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Footer ═══════════════════════════ -->
+<footer>
+  <div class="container">
+    <p>🍽️ DineReserve — Smart Restaurant Reservation System &nbsp;·&nbsp; Built by <a href="https://github.com/sage106" target="_blank">sage106</a></p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ Scripts ═══════════════════════════ -->
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Screenshot tabs
+  function showScreenshot(idx) {
+    document.querySelectorAll('.screenshot-display img').forEach((img, i) => {
+      img.classList.toggle('hidden', i !== idx);
+    });
+    document.querySelectorAll('.screenshot-tab').forEach((tab, i) => {
+      tab.classList.toggle('active', i === idx);
+    });
+  }
+
+  // Floating particles
+  (function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement('span');
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (6 + Math.random() * 8) + 's';
+      span.style.animationDelay = Math.random() * 10 + 's';
+      span.style.width = span.style.height = (2 + Math.random() * 3) + 'px';
+      container.appendChild(span);
+    }
+  })();
+</script>
+</body>
+</html>
